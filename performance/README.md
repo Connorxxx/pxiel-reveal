@@ -32,7 +32,7 @@ adb pull /data/misc/perfetto-traces/pixel-reveal.perfetto-trace "./captures/$(Ge
 
 ## 解读
 
-在 [Perfetto](https://ui.perfetto.dev/) 打开本地 trace，执行 [reveal.sql](reveal.sql)。按播放区间关联应用帧与 SurfaceFlinger 的 display frame token，统计区间内该应用参与的不同呈现时刻。完整重播约 5 秒，理想情况下约 600 帧。窗口边界可能包含启动或末帧延迟，结合时间线审查。
+在 [Perfetto](https://ui.perfetto.dev/) 打开本地 trace，执行 [reveal.sql](reveal.sql)。按播放区间关联应用帧与 SurfaceFlinger 的 display frame token，统计区间内该应用参与的不同呈现时刻。120 Hz 下，单图完整重播约 3 秒，理想情况下约 360 帧。网格对照仍为 5 秒，约 600 帧。窗口边界可能包含启动或末帧延迟，结合时间线审查。
 
 - 核对完整播放的 presented_fps、worst_gap_ms、gaps_over_12_5ms。12.5 ms 是 120 Hz 周期的 1.5 倍，用于筛查跳帧。结合 FrameTimeline 的实际呈现、掉帧和 jank 分类判断，单独报告冷启动和预热结果。
 - shader_constructions 与 slowest_construction_ms 对应 RuntimeShader 构造次数与最慢一次耗时，不代表 GPU 驱动机器码编译次数。比较同一路径冷、热两轮。若热态滚动仍频繁构造且与丢帧相关，再评估有界空闲实例池。

@@ -141,7 +141,7 @@ private fun Player(
         refreshPolicy(playing)
         LaunchedEffect(source, playing) {
             if (!playing) return@LaunchedEffect
-            val remaining = 5.seconds * (1.0 - fraction)
+            val remaining = 3.seconds * (1.0 - fraction)
             val trace = "PixelReveal/${pattern.name}/${style.name}/$density/${palette.name}"
             Trace.beginAsyncSection(trace, 0)
             try {
